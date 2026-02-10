@@ -1,19 +1,177 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!--
+  activity_main.xml — Main game layout.
+
+  Structure (top → bottom):
+    1. Title bar
+    2. Score panels  (Player 1 | Player 2)
+    3. Turn indicator
+    4. Game board     (custom GameView — fills remaining space)
+    5. Bottom bar     (grid-size picker + restart button)
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FAFAFA"
     tools:context=".MainActivity">
 
+    <!-- ════════ Title ════════ -->
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:text="@string/app_title"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#37474F"
+        android:gravity="center"
+        android:paddingTop="12dp"
+        android:paddingBottom="6dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- ════════ Score panels ════════ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="4dp">
+
+        <!-- Player 1 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/score_bg_player1"
+            android:padding="10dp"
+            android:layout_marginEnd="6dp">
+
+            <TextView
+                android:id="@+id/player1Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/player1_label"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/player1Color" />
+
+            <TextView
+                android:id="@+id/player1Score"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:textColor="@color/player1Color" />
+        </LinearLayout>
+
+        <!-- Player 2 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/score_bg_player2"
+            android:padding="10dp"
+            android:layout_marginStart="6dp">
+
+            <TextView
+                android:id="@+id/player2Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/player2_label"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/player2Color" />
+
+            <TextView
+                android:id="@+id/player2Score"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:textColor="@color/player2Color" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ════════ Turn indicator ════════ -->
+    <TextView
+        android:id="@+id/turnText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/player1_turn"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingVertical="6dp"
+        android:textColor="@color/player1Color" />
+
+    <!-- ════════ Game board (fills remaining space) ════════ -->
+    <com.example.mayureshkadotsandboxes.GameView
+        android:id="@+id/gameView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_margin="4dp" />
+
+    <!-- ════════ Bottom controls ════════ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="10dp">
+
+        <!-- Grid-size selector -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/grid_label"
+                android:textSize="14sp"
+                android:textColor="#616161" />
+
+            <Spinner
+                android:id="@+id/gridSizeSpinner"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Restart button -->
+        <Button
+            android:id="@+id/restartButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/restart"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- ════════ Made by credit ════════ -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="made by Mayuresh 😘"
+        android:textSize="12sp"
+        android:textStyle="italic"
+        android:gravity="center"
+        android:textColor="#757575"
+        android:paddingBottom="6dp" />
+
+</LinearLayout>

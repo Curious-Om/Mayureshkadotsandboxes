@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Player colours used in the score panel and turn indicator -->
+    <color name="player1Color">#E53935</color>   <!-- Red -->
+    <color name="player2Color">#1E88E5</color>   <!-- Blue -->
+
+    <!-- Translucent versions for score-panel backgrounds -->
+    <color name="player1BgLight">#18E53935</color>
+    <color name="player2BgLight">#181E88E5</color>
 </resources>
